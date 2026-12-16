@@ -87,4 +87,13 @@ export interface EventDetailData {
       location:    string;
     }[];
   }>;
+
+  /** Timeline milestone utama event (deadline pendaftaran, pembayaran, kegiatan) */
+  timeline?: Array<{
+    date:        string;
+    shortDate:   string;
+    title:       string;
+    phase:       "pra-acara" | "kegiatan";
+    description: string;
+  }>;
 }

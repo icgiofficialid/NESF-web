@@ -17,7 +17,7 @@
 import { useState, useEffect } from "react";
 import { fetchEvents, fetchEventBySlug, type ICCEvent } from "../lib/gasClient";
 import { localNesfEvents } from "../components/nesf/NesfEventsData";
-import { EVENTS_REGISTRY, type EventMeta } from "../config/eventRegistry";
+import { EVENTS_REGISTRY, getEventYear, type EventMeta } from "../config/eventRegistry";
 
 // ── Build ICCEvent (NESFEvent) dari EventMeta di eventRegistry ────
 // Memastikan setiap event yang didaftarkan di EVENTS_REGISTRY
@@ -42,7 +42,11 @@ function registryToNesfEvent(meta: EventMeta, index: number): ICCEvent {
     location:             meta.location,
     country:              meta.location.split(",").pop()?.trim() ?? "Indonesia",
     dateRange:            meta.dateRange,
+<<<<<<< HEAD
     year:                 tahun,
+=======
+    year:                 getEventYear(meta) ?? new Date().getFullYear(),
+>>>>>>> c19be8a (redesign borneo)
     registrationDeadline: meta.registrationDeadline,
     coverGradient:        meta.heroGradient ?? GRADIENT_POOL[index % GRADIENT_POOL.length],
     accentColor:          "hsl(195 100% 50%)",

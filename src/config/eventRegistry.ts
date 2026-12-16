@@ -249,20 +249,21 @@ export const EVENTS_REGISTRY: EventMeta[] = [
   },
 
   {
-    slug:                 "borneo-nesf-2026",
+    slug:                 "borneo-nesf-2027",
     title:                "Borneo National Science Fair",
-    subtitle:             "Borneo-NESF 2026",
+    subtitle:             "Borneo-NESF 2027",
     location:             "Palangka Raya, Kalimantan Tengah, Indonesia",
-    dateRange:            "27–30 November 2026",
-    registrationDeadline: "27 Oktober 2026",
+    dateRange:            "25–27 Maret 2027",
+    year:                 2027,
+    registrationDeadline: "16 Februari 2027",
     status:               "upcoming",
     // ⚠️ Set true setelah sheetUrl asli & cover image sudah final
     registrationOpen:     false,
-    route:                "/events/borneo-nesf-2026",
+    route:                "/events/borneo-nesf-2027",
     shutdown:             false,
     coverImage:           "https://res.cloudinary.com/dwhobhexj/image/upload/v1787221796/BorneoNESF-potret_nks3ri.png",
     coverImageLandscape:  "https://res.cloudinary.com/dwhobhexj/image/upload/v1787225619/BorneoNESF-landscape_gyuaby.png",
-    heroGradient:         "from-[#0B2B1E] via-[#133326] to-[#2F6B4F]",
+    heroGradient:         "from-[#091A13] via-[#102A1F] to-[#1B4332]",
     accentColor:          "38 92% 50%",
 
     // Harga BorneoNESF — kompetisi nasional, tanpa tarif internasional (USD).

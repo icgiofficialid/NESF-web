@@ -3,8 +3,12 @@
 // National Engineering Science Fair
 // ================================================================
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+<<<<<<< HEAD
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import GelembungKurasi from "@/components/kurasi/GelembungKurasi"; // gelembung Proses Kurasi (pola situs IYSA)
+=======
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+>>>>>>> c19be8a (redesign borneo)
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -65,7 +69,7 @@ const App = () => (
 
               {/* Events
                   ⚠️ Route spesifik WAJIB di atas route dinamis /:slug
-                  agar /events/dscf-2026 & /events/borneonesf-2026
+                  agar /events/dscf-2026 & /events/borneo-nesf-2027
                   tidak tertangkap oleh /:slug */}
               <Route path="/events"                 element={<NesfUpcomingEvents />} />
               <Route path="/past-events"            element={<PastEvents />} />
@@ -75,9 +79,10 @@ const App = () => (
               <Route path="/past-events/:slug/winners"      element={<PastEventWinners />} />
               <Route path="/past-events/:slug/certificates" element={<PastEventCertificates />} />
               <Route path="/past-events/:slug/curation"     element={<PastEventCuration />} />
-              <Route path="/events/dscf-2026"       element={<DSCFDetail />} />        {/* ✅ spesifik dulu */}
-              <Route path="/events/borneo-nesf-2026" element={<BorneoNESFDetail />} />   {/* ✅ spesifik dulu */}
-              <Route path="/events/:slug"           element={<EventDetail />} />        {/* ✅ catch-all belakangan */}
+              <Route path="/events/dscf-2026"        element={<DSCFDetail />} />        {/* ✅ spesifik dulu */}
+              <Route path="/events/borneo-nesf-2027" element={<BorneoNESFDetail />} />   {/* ✅ spesifik dulu */}
+              <Route path="/events/borneo-nesf-2026" element={<Navigate to="/events/borneo-nesf-2027" replace />} />
+              <Route path="/events/:slug"            element={<EventDetail />} />        {/* ✅ catch-all belakangan */}
 
               {/* Register
                   ⚠️ Route spesifik dulu, dinamis belakangan.
