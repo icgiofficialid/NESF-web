@@ -31,33 +31,28 @@ const GRADIENT_POOL = [
 ];
 
 function registryToNesfEvent(meta: EventMeta, index: number): ICCEvent {
-  const tahun = meta.year ?? (Number(meta.dateRange.match(/\b(20\d{2})\b/g)?.pop() ?? "") || new Date().getFullYear());
   return {
-    id:                   meta.slug,
-    slug:                 meta.slug,
-    type:                 "Competition",
-    status:               meta.status,
-    title:                meta.title,
-    subtitle:             meta.subtitle,
-    location:             meta.location,
-    country:              meta.location.split(",").pop()?.trim() ?? "Indonesia",
-    dateRange:            meta.dateRange,
-<<<<<<< HEAD
-    year:                 tahun,
-=======
-    year:                 getEventYear(meta) ?? new Date().getFullYear(),
->>>>>>> c19be8a (redesign borneo)
+    id: meta.slug,
+    slug: meta.slug,
+    type: "Competition",
+    status: meta.status,
+    title: meta.title,
+    subtitle: meta.subtitle,
+    location: meta.location,
+    country: meta.location.split(",").pop()?.trim() ?? "Indonesia",
+    dateRange: meta.dateRange,
+    year: getEventYear(meta) ?? new Date().getFullYear(),
     registrationDeadline: meta.registrationDeadline,
-    coverGradient:        meta.heroGradient ?? GRADIENT_POOL[index % GRADIENT_POOL.length],
-    accentColor:          "hsl(195 100% 50%)",
-    description:          meta.title,
-    tags:                 ["Science", "Culture", "National"],
-    platform:             "nesf",
-    posterUrl:            "",
-    guidebookUrl:         "",
-    registrationUrl:      meta.route,
-    spreadsheetId:        "",
-    coverImage:           meta.coverImageLandscape ?? meta.coverImage,
+    coverGradient: meta.heroGradient ?? GRADIENT_POOL[index % GRADIENT_POOL.length],
+    accentColor: "hsl(195 100% 50%)",
+    description: meta.title,
+    tags: ["Science", "Culture", "National"],
+    platform: "nesf",
+    posterUrl: "",
+    guidebookUrl: "",
+    registrationUrl: meta.route,
+    spreadsheetId: "",
+    coverImage: meta.coverImageLandscape ?? meta.coverImage,
   };
 }
 
@@ -87,9 +82,9 @@ const combinedFallback: ICCEvent[] = buildCombinedFallback();
  * const { events, loading, error } = useEvents("nesf");
  */
 export function useEvents(platform?: string) {
-  const [events,  setEvents]  = useState<ICCEvent[]>([]);
+  const [events, setEvents] = useState<ICCEvent[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error,   setError]   = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -136,9 +131,9 @@ export function useEvents(platform?: string) {
  * const { event, loading } = useEvent("dscf-2026");
  */
 export function useEvent(slug: string) {
-  const [event,   setEvent]   = useState<ICCEvent | null>(null);
+  const [event, setEvent] = useState<ICCEvent | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error,   setError]   = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug) return;
